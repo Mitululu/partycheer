@@ -1,0 +1,2 @@
+do Flags.set_secret("opened_the_door")
+set {lit_candle} = true
