@@ -31,6 +31,15 @@ func _build_menu() -> void:
 	load_btn.pressed.connect(_load)
 	box.add_child(load_btn)
 
+	if OS.is_debug_build(): # testing aid, absent from exported release builds
+		var reset_btn := Button.new()
+		reset_btn.text = "Reset flags (debug)"
+		reset_btn.focus_mode = Control.FOCUS_NONE
+		reset_btn.pressed.connect(func() -> void:
+			Flags.reset_all()
+			_status.text = "  secret flags cleared")
+		box.add_child(reset_btn)
+
 	_status = Label.new()
 	box.add_child(_status)
 
