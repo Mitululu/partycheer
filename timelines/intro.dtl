@@ -1,0 +1,10 @@
+if Flags.has_secret("opened_the_door"):
+	Narrator: You feel like you've been here before.
+else:
+	Narrator: A quiet room. There is a door.
+- Open the door
+	do Flags.set_secret("opened_the_door")
+	Narrator: The door creaks open.
+- Leave it closed
+	Narrator: You leave it closed.
+Narrator: Save and reload to test whether the flag survives.
