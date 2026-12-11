@@ -11,19 +11,21 @@ config_version=5
 [application]
 
 config/name="PartyCheer"
-config/features=PackedStringArray("4.4", "Forward Plus")
-config/icon="res://icon.svg"
 run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://icon.svg"
 
 [autoload]
 
-Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
+Dialogic="*uid://ds2q0uclmolvu"
 Flags="*res://scripts/flags.gd"
 
 [dialogic]
 
 directories/dch_directory={}
-directories/dtl_directory={}
+directories/dtl_directory={
+"intro": "res://timelines/intro.dtl"
+}
 layout/style_directory={}
 
 [editor_plugins]
