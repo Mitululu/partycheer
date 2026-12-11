@@ -1,16 +1,57 @@
 extends Node
-## Spike: Esc saves (single slot), F9 loads. The secret flag should persist across load.
+## Spike: single save slot. Save/Load buttons (or Esc / F9). The secret flag in
+## Flags lives outside Dialogic's save, so it should survive loading.
+
+var _status: Label
+
 
 func _ready() -> void:
+	_build_menu()
 	Dialogic.start("res://timelines/intro.dtl")
+
+
+func _build_menu() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 100 # above Dialogic's layout
+	add_child(layer)
+
+	var box := HBoxContainer.new()
+	box.position = Vector2(16, 16)
+	layer.add_child(box)
+
+	var save_btn := Button.new()
+	save_btn.text = "Save"
+	save_btn.focus_mode = Control.FOCUS_NONE
+	save_btn.pressed.connect(_save)
+	box.add_child(save_btn)
+
+	var load_btn := Button.new()
+	load_btn.text = "Load"
+	load_btn.focus_mode = Control.FOCUS_NONE
+	load_btn.pressed.connect(_load)
+	box.add_child(load_btn)
+
+	_status = Label.new()
+	box.add_child(_status)
+
+
+func _save() -> void:
+	Dialogic.Save.save("")
+	_status.text = "  saved"
+
+
+func _load() -> void:
+	if not Dialogic.Save.has_slot(""):
+		_status.text = "  nothing saved yet"
+		return
+	Dialogic.Save.load("")
+	_status.text = "  loaded (secret flag: %s)" % Flags.has_secret("opened_the_door")
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.pressed:
 		return
 	if event.keycode == KEY_ESCAPE:
-		Dialogic.Save.save("")
-		print("saved")
+		_save()
 	elif event.keycode == KEY_F9:
-		Dialogic.Save.load("")
-		print("loaded")
+		_load()
