@@ -4,3 +4,6 @@
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# GDAI MCP plugin: license forbids public redistribution
+addons/gdai-mcp-plugin-godot/
