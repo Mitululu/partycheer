@@ -27,6 +27,9 @@ directories/dtl_directory={
 "intro": "res://timelines/intro.dtl"
 }
 layout/style_directory={}
+variables={
+"lit_candle": false
+}
 
 [editor_plugins]
 

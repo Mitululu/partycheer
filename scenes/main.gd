@@ -54,7 +54,10 @@ func _load() -> void:
 		_status.text = "  nothing saved yet"
 		return
 	Dialogic.Save.load("")
-	_status.text = "  loaded (secret flag: %s)" % Flags.has_secret("opened_the_door")
+	var secret := Flags.has_secret("opened_the_door")
+	var candle: Variant = Dialogic.VAR.get_variable("lit_candle")
+	_status.text = "  loaded (secret: %s, candle: %s)" % [secret, candle]
+	print("[Main] loaded slot: secret opened_the_door=%s, ordinary lit_candle=%s" % [secret, candle])
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

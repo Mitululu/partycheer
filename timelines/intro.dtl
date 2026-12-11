@@ -7,4 +7,14 @@ else:
 	Narrator: The door creaks open.
 - Leave it closed
 	Narrator: You leave it closed.
-Narrator: Save and reload to test whether the flag survives.
+Narrator: A candle sits on a table.
+- Light the candle
+	set {lit_candle} = true
+	Narrator: The candle flickers to life.
+- Leave it dark
+	Narrator: You leave the room dark.
+if {lit_candle}:
+	Narrator: (Ordinary flag: lit_candle is TRUE. It lives in the save slot.)
+else:
+	Narrator: (Ordinary flag: lit_candle is FALSE. It lives in the save slot.)
+Narrator: Save, change your choices, then Load. The candle should revert; the door should not.

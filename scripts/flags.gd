@@ -15,12 +15,14 @@ func _ready() -> void:
 func set_secret(flag: String, value: Variant = true) -> void:
 	_cfg.set_value(SECTION, flag, value)
 	_cfg.save(PATH)
+	print("[Flags] set secret '%s' = %s (written to %s)" % [flag, value, PATH])
 
 
 ## Testing only: wipe every secret flag, in memory and on disk.
 func reset_all() -> void:
 	_cfg.clear()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
+	print("[Flags] reset: all secret flags cleared")
 
 
 func has_secret(flag: String) -> bool:
